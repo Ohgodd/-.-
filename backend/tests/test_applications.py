@@ -91,13 +91,33 @@ def test_invalid_files_are_atomic(client, headers, application, db_factory):
         [("files", ("script.exe", b"executable", "application/pdf"))],
         [("files", ("empty.pdf", b"", "application/pdf"))],
         [("files", ("fake.png", b"not a png", "image/png"))],
-        [("files", ("large.pdf", b"%PDF-" + b"a" * (10 * 1024 * 1024), "application/pdf"))],
+        [("files", ("large.pdf", b"%PDF-" + b"a" * (5 * 1024 * 1024), "application/pdf"))],
         [("files", (f"{i}.pdf", b"%PDF-1.7", "application/pdf")) for i in range(6)],
     ]:
         assert submit(client, headers, application, files).status_code == 422
     with db_factory() as db:
         assert db.scalar(select(Application)) is None
         assert db.scalar(select(Attachment)) is None
+
+
+def test_five_mib_file_limit_and_private_download(client, headers, application):
+    from app.applications import MAX_FILE_SIZE
+
+    content = b"%PDF-1.7\n" + b"x" * (MAX_FILE_SIZE - len(b"%PDF-1.7\n"))
+    accepted = submit(
+        client, headers, application, [("files", ("limit.pdf", content, "application/pdf"))]
+    )
+    assert accepted.status_code == 201, accepted.text
+    item = accepted.json()
+    assert item["attachments"][0]["size"] == 5 * 1024 * 1024
+    url = f"{BASE}/applications/{item['id']}/files/{item['attachments'][0]['id']}"
+    assert client.get(url, headers=headers).content == content
+    rejected = submit(
+        client, headers, application, [("files", ("over.pdf", content + b"x", "application/pdf"))]
+    )
+    assert rejected.status_code == 422
+    assert "5 МБ" in rejected.json()["detail"]
+    assert client.get(f"{BASE}/applications", headers=headers).json()["total"] == 1
 
 
 def test_png_upload_metadata_and_private_download(client, headers, application, registration):

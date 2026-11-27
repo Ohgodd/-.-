@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, clearToken, getToken } from './api'
 import Icon from './CabinetIcon'
 import { SelectedAttachments } from './PhotoAttachments'
+import { MAX_ATTACHMENT_BYTES } from './attachments'
 import './cabinet.css'
 import VolunteerApplication from './VolunteerApplication'
 import MentorApplication from './MentorApplication'
@@ -769,12 +770,12 @@ function NewApplication({ user, onSubmitted }) {
       next.some(
         (file) =>
           !/\.(pdf|doc|docx|jpe?g|png)$/i.test(file.name) ||
-          file.size > 10 * 1024 * 1024 ||
+          file.size > MAX_ATTACHMENT_BYTES ||
           file.size === 0,
       )
     ) {
       setError(
-        'Выберите PDF, DOC, DOCX, JPG, JPEG или PNG от 1 байта до 10 МБ каждый.',
+        'Выберите PDF, DOC, DOCX, JPG, JPEG или PNG от 1 байта до 5 МБ каждый.',
       )
       return
     }
@@ -983,7 +984,7 @@ function NewApplication({ user, onSubmitted }) {
                     </label>
                     <small>
                       До 5 файлов: PDF, DOC, DOCX, JPG, JPEG, PNG. Размер одного
-                      файла — до 10 МБ.
+                      файла — до 5 МБ.
                     </small>
                   </div>
                   {(!uploadQuota?.uploads_allowed || quotaError) && (

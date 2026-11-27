@@ -12,7 +12,7 @@ engine = create_engine(
     get_settings().sqlalchemy_url,
     pool_pre_ping=True,
     pool_recycle=1800,
-    connect_args={"connect_timeout": 5},
+    connect_args=get_settings().mysql_connect_args,
 )
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 

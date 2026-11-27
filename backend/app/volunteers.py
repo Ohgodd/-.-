@@ -42,7 +42,7 @@ def register_participant(payload, proof, role, db, response, storage_root):
             ".jpg",
             ".jpeg",
         }:
-            raise HTTPException(422, "Подтверждение обучения: PDF, JPG или PNG до 10 МБ")
+            raise HTTPException(422, "Подтверждение обучения: PDF, JPG или PNG до 5 МБ")
         attachment = read_attachment(proof)
         reserve_upload(db, storage_root, attachment.size)
     return register_account(data, db, response, attachment)

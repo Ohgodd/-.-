@@ -12,6 +12,7 @@ import {
 import './volunteer.css'
 import DemoVerification from './DemoVerification'
 import { demoContactsVerified } from './demo-verification'
+import { MAX_ATTACHMENT_BYTES } from './attachments'
 import MentorExperience from './MentorExperience'
 import { emptyWorkplace, professionalSummary } from './mentor-options'
 
@@ -212,9 +213,9 @@ export default function VolunteerRegistration({ form, setForm, roleSelector }) {
     if (
       !/\.(pdf|png|jpe?g)$/i.test(file.name) ||
       !file.size ||
-      file.size > 10 * 1024 * 1024
+      file.size > MAX_ATTACHMENT_BYTES
     ) {
-      setError('Выберите PDF, JPG или PNG размером до 10 МБ.')
+      setError('Выберите PDF, JPG или PNG размером до 5 МБ.')
       return
     }
     setProof(file)
@@ -661,7 +662,7 @@ export default function VolunteerRegistration({ form, setForm, roleSelector }) {
                       {mentor
                         ? 'Подтверждение образования'
                         : 'Подтверждение обучения'}
-                      : PDF, JPG, PNG до 10 МБ (необязательно)
+                      : PDF, JPG, PNG до 5 МБ (необязательно)
                     </small>
                   </span>
                   <input

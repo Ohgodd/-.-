@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, downloadFile } from './api'
 import Icon from './CabinetIcon'
 import PhotoGallery, { SelectedAttachments } from './PhotoAttachments'
-import { isPhoto } from './attachments'
+import { isPhoto, MAX_ATTACHMENT_BYTES } from './attachments'
 import { workDate } from './work-options'
 import './volunteer-work.css'
 
@@ -55,11 +55,11 @@ export function WorkFileInput({ files, setFiles, disabled = false }) {
       files.length + added.length > 10 ||
       added.some(
         (file) =>
-          file.size > 10 * 1024 * 1024 ||
+          file.size > MAX_ATTACHMENT_BYTES ||
           !/\.(pdf|docx?|jpe?g|png)$/i.test(file.name),
       )
     ) {
-      setError('До 10 файлов: PDF, DOC, DOCX, JPG, PNG, каждый до 10 МБ.')
+      setError('До 10 файлов: PDF, DOC, DOCX, JPG, PNG, каждый до 5 МБ.')
       return
     }
     setError('')
@@ -78,7 +78,7 @@ export function WorkFileInput({ files, setFiles, disabled = false }) {
           onChange={choose}
         />
       </label>
-      <small>До 10 файлов, каждый до 10 МБ</small>
+      <small>До 10 файлов, каждый до 5 МБ</small>
       <SelectedAttachments
         files={files}
         onRemove={

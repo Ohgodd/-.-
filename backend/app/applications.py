@@ -21,7 +21,7 @@ from app.schemas import InputModel
 from app.storage import get_storage_root, read_quota, reserve_upload
 
 router = APIRouter(prefix="/api/v1", tags=["applications"])
-MAX_FILE_SIZE = 10 * 1024 * 1024
+MAX_FILE_SIZE = 5 * 1024 * 1024
 MAX_FILES = 5
 FILE_TYPES = {
     ".pdf": "application/pdf",
@@ -88,7 +88,7 @@ def read_attachment(upload: UploadFile) -> Attachment:
         raise HTTPException(422, "Допустимые форматы файлов: PDF, DOC, DOCX, JPG, JPEG, PNG")
     content = upload.file.read(MAX_FILE_SIZE + 1)
     if not content or len(content) > MAX_FILE_SIZE:
-        raise HTTPException(422, "Размер каждого файла должен быть от 1 байта до 10 МБ")
+        raise HTTPException(422, "Размер каждого файла должен быть от 1 байта до 5 МБ")
     valid = False
     if extension == ".pdf":
         valid = content.startswith(b"%PDF-")

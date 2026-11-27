@@ -1,3 +1,4 @@
+import ssl
 from functools import lru_cache
 from pathlib import Path
 
@@ -19,12 +20,20 @@ class Settings(BaseSettings):
     mysql_database: str = "imyu"
     mysql_user: str = "imyu"
     mysql_password: SecretStr = SecretStr("")
+    mysql_ssl: bool = False
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     session_ttl_hours: int = Field(default=24, ge=1, le=720)
     jwt_secret: SecretStr = Field(min_length=32)
     jwt_issuer: str = "imyu-api"
     jwt_audience: str = "imyu-web"
     storage_project_root: Path = Path(__file__).resolve().parents[2]
+
+    @property
+    def mysql_connect_args(self) -> dict:
+        args = {"connect_timeout": 5}
+        if self.mysql_ssl:
+            args["ssl"] = ssl.create_default_context()
+        return args
 
     @property
     def sqlalchemy_url(self) -> URL | str:
