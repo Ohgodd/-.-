@@ -11,6 +11,16 @@ depends_on = None
 
 
 def upgrade():
+    if not sa.inspect(op.get_bind()).has_table("mentor_profiles"):
+        create_profiles()
+    op.execute(
+        "INSERT INTO mentor_profiles (user_id, status, submitted_at) "
+        "SELECT u.id, 'pending', u.created_at FROM users u "
+        "LEFT JOIN mentor_profiles p ON p.user_id = u.id WHERE u.role = 'mentor' AND p.user_id IS NULL"
+    )
+
+
+def create_profiles():
     op.create_table(
         "mentor_profiles",
         sa.Column(
@@ -30,9 +40,6 @@ def upgrade():
         sa.Column("proof_content", sa.LargeBinary().with_variant(LONGBLOB(), "mysql")),
         mysql_charset="utf8mb4",
         mysql_collate="utf8mb4_unicode_ci",
-    )
-    op.execute(
-        "INSERT INTO mentor_profiles (user_id, status, submitted_at) SELECT id, 'pending', created_at FROM users WHERE role = 'mentor'"
     )
 
 
