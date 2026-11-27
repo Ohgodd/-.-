@@ -1,0 +1,41 @@
+.demo-verification {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #e9dfff;
+  border-radius: 12px;
+  background: #faf8ff;
+}
+.demo-verification .field-section-title {
+  margin: 0 0 8px;
+}
+.demo-verification-note {
+  color: #75648e;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.demo-verification-contact {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  align-content: start;
+}
+.demo-verification-contact .button {
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.demo-verification-contact small {
+  color: #74618f;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.demo-verification-contact input:disabled {
+  background: #efebf6;
+}
+@media (max-width: 700px) {
+  .demo-verification {
+    padding: 15px;
+  }
+}
