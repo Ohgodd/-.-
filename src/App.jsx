@@ -69,9 +69,9 @@ function Home() {
         <p className="hero-description">ИМЮ.РФ объединяет студентов юридических факультетов,<br className="desktop-break" /> наставников и граждан, чтобы помогать решать правовые<br className="desktop-break" /> вопросы быстро, понятно и бесплатно.</p>
         <div className="hero-buttons"><Button /><Button outline arrow={false}>Стать волонтёром</Button></div>
         <div className="hero-benefits">
-          <div><IconBox name="people" /><span>Бесплатно<br />для граждан</span></div>
-          <div><IconBox name="cap" /><span>Консультации студентов<br />под руководством<br />наставников</span></div>
-          <div><IconBox name="heart" /><span>Правовое просвещение<br />и социальная миссия</span></div>
+          <div><IconBox name="people" /><span>Бесплатно<br /> для граждан</span></div>
+          <div><IconBox name="cap" /><span>Консультации студентов<br /> под руководством<br /> наставников</span></div>
+          <div><IconBox name="heart" /><span>Правовое просвещение<br /> и социальная миссия</span></div>
         </div>
       </div>
     </section>
@@ -95,11 +95,11 @@ function Home() {
     </section>
     <section className="directions section shell">
       <h2>Направления <span className="gradient-text">помощи</span></h2>
-      <p className="section-description">Мы помогаем по самым востребованным правовым вопросам. Если не нашли свою ситуацию — напишите нам, и мы подскажем.</p>
+      <p className="section-description">Мы помогаем по самым востребованным правовым вопросам. Если не нашли свою ситуацию — напишите нам и мы подскажем.</p>
       <div className="direction-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {directions.map(([img, title, text]) => <article className="direction panel" key={img}><img src={`/images/${img}.webp`} alt="" loading="lazy" /><div><h3>{title}</h3><p>{text}</p></div><button className="round-arrow" type="button" aria-label={title}><Icon /></button></article>)}
       </div>
-      <div className="consult-banner panel"><IconBox name="chat" /><h3>Не нашли свою ситуацию?<br /><span className="gradient-text">Получите консультацию</span></h3><p>Наши специалисты подскажут,<br />можем ли мы помочь в вашем случае,<br />и предложат возможные решения.</p><Button /></div>
+      <div className="consult-banner panel"><IconBox name="chat" /><h3>Не нашли свою ситуацию?<br /><span className="gradient-text">Получите консультацию</span></h3><p>Наши специалисты подскажут,<br /> можем ли мы помочь в вашем случае<br /> и предложат возможные решения.</p><Button /></div>
     </section>
     <section className="trust section shell">
       <div className="section-intro illustrated trust-intro"><div className="section-art trust-art" /><Badge icon="shield">Надёжность и эффективность</Badge><h2>Почему нам <span className="gradient-text">доверяют</span></h2><p>Тысячи граждан уже получили понятную и доступную<br className="desktop-break" /> юридическую помощь. Мы объединяем знания, опыт<br className="desktop-break" /> и неравнодушие, чтобы сделать право ближе к людям.</p></div>
