@@ -772,7 +772,7 @@ export default function Registration({ login = false }) {
                                 label="Город"
                                 name="city"
                                 autoComplete="address-level2"
-                                placeholder="Например, Москва"
+                                placeholder="Например, Воронеж"
                                 maxLength={100}
                                 {...fieldProps}
                               />
